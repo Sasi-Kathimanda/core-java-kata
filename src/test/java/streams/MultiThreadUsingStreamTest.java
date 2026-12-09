@@ -41,14 +41,18 @@ class MultiThreadUsingStreamTest {
         List<Integer> ints = IntStream.rangeClosed(1, 10_000_000)
                 .boxed()
                 .toList();
+        // warm up JIT and ForkJoinPool before timing
+        sut.calculateSumUsingStream(ints);
+        sut.calculateSumUsingParallelStream(ints);
+
         long longStart = System.currentTimeMillis();
-        int resultUsingNormal = sut.calculateSumUsingParallelStream(ints);
+        int resultUsingNormal = sut.calculateSumUsingStream(ints);
         long longEnd = System.currentTimeMillis();
         long totalTimTakenForNormal = longEnd - longStart;
         System.out.println("totalTimeTakenForNormal = " + totalTimTakenForNormal);
 
         longStart = System.currentTimeMillis();
-        int resultUsingPS = sut.calculateSumUsingStream(ints);
+        int resultUsingPS = sut.calculateSumUsingParallelStream(ints);
         longEnd = System.currentTimeMillis();
         long totalTimTakenForPS = longEnd - longStart;
         System.out.println("totalTimTakenForPS = " + totalTimTakenForPS);
