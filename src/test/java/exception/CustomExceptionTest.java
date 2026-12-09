@@ -11,6 +11,7 @@ public class CustomExceptionTest {
         CustomException exception = assertThrows(CustomException.class, () -> {
             throw new CustomException("Custom error message", new Exception("original Exception"));
         });
-        assertEquals(expectedMessage, exception.getCause().getMessage());
+        assertEquals(expectedMessage, exception.getMessage());
+        assertEquals("original Exception", exception.getCause().getMessage());
     }
 }
