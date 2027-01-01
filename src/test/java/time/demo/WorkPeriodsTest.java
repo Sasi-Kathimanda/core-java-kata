@@ -14,16 +14,16 @@ class WorkPeriodsTest {
     @Test
     void createFullWorkPeriod() {
         WorkPeriod actual = WorkPeriods.createFullWorkPeriod(LOCAL_DATE_TIME);
-        assertEquals("2022-06-21T09:05", actual.getStartTime().toString());
-        assertEquals("2022-06-21T17:05", actual.getEndTime().toString());
+        assertEquals("2022-06-21T09:05", actual.startTime().toString());
+        assertEquals("2022-06-21T17:05", actual.endTime().toString());
     }
 
     @Test
     void createWorkingPeriods() {
         List<WorkPeriod> workPeriods = WorkPeriods.createWorkingPeriods(LOCAL_DATE, 2);
         assertEquals(2, workPeriods.size());
-        assertEquals(21, workPeriods.get(0).getStartTime().getDayOfMonth());
-        assertEquals(22, workPeriods.get(1).getStartTime().getDayOfMonth());
+        assertEquals(21, workPeriods.get(0).startTime().getDayOfMonth());
+        assertEquals(22, workPeriods.get(1).startTime().getDayOfMonth());
     }
 
     @Test
@@ -31,10 +31,10 @@ class WorkPeriodsTest {
         List<WorkPeriod> workPeriods = WorkPeriods.createWorkingPeriodsForAM_AND_PM(LOCAL_DATE, 2);
         assertEquals(4, workPeriods.size());
         //AM
-        assertEquals(21, workPeriods.get(0).getStartTime().getDayOfMonth());
-        assertEquals(21, workPeriods.get(1).getStartTime().getDayOfMonth());
+        assertEquals(21, workPeriods.get(0).startTime().getDayOfMonth());
+        assertEquals(21, workPeriods.get(1).startTime().getDayOfMonth());
         //PM
-        assertEquals(22, workPeriods.get(2).getStartTime().getDayOfMonth());
-        assertEquals(22, workPeriods.get(3).getStartTime().getDayOfMonth());
+        assertEquals(22, workPeriods.get(2).startTime().getDayOfMonth());
+        assertEquals(22, workPeriods.get(3).startTime().getDayOfMonth());
     }
 }
